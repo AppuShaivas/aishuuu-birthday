@@ -5,21 +5,20 @@ import { Heart, Sparkles, ArrowDown } from "lucide-react";
 import "./index.css";
 
 
-function OpeningScreen({ onOpen }) {
-  const backgroundPhotos = [
-    "/images/bg1 (2).jpg",
-    "/images/bg2.jpg",
-    "/images/bg3.jpg",
-    "/images/bg4.jpg",
-    "/images/bg5.jpg",
-  ];
+const BACKGROUND_PHOTOS = [
+  "/images/bg1 (2).jpg",
+  "/images/bg2.jpg",
+  "/images/bg3.jpg",
+  "/images/bg4.jpg",
+];
 
+function OpeningScreen({ onOpen }) {
   const [backgroundIndex, setBackgroundIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setBackgroundIndex(
-        (prev) => (prev + 1) % backgroundPhotos.length
+        (prev) => (prev + 1) % BACKGROUND_PHOTOS.length
       );
     }, 5000);
 
@@ -36,10 +35,10 @@ function OpeningScreen({ onOpen }) {
       <div className="opening-background-slideshow">
         <AnimatePresence mode="sync">
           <motion.div
-            key={backgroundPhotos[backgroundIndex]}
+            key={BACKGROUND_PHOTOS[backgroundIndex]}
             className="opening-background-image"
             style={{
-              backgroundImage: `url(${backgroundPhotos[backgroundIndex]})`,
+              backgroundImage: `url("${BACKGROUND_PHOTOS[backgroundIndex]}")`,
             }}
             initial={{ opacity: 0, scale: 1.15 }}
             animate={{ opacity: 1, scale: 1.03 }}
@@ -346,41 +345,48 @@ function PandaWorld() {
   );
 }
 
+
 function MemoriesGallery() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   const memories = [
-    {
-      image: "/images/memory1.jpg",
-      title: "That Beautiful Smile",
-      caption: "A smile that makes everything better."
-    },
-    {
-      image: "/images/memory2.jpg",
-      title: "Little Moments",
-      caption: "The simplest moments become special with you."
-    },
-    {
-      image: "/images/memory3.jpg",
-      title: "My Favourite Person",
-      caption: "Some memories deserve to last forever."
-    },
-    {
-      image: "/images/memory4.jpg",
-      title: "Beautiful Memories",
-      caption: "Every picture has a story of its own."
-    },
-    {
-      image: "/images/memory7.jpg",
-      title: "Endless Happiness",
-      caption: "More smiles, more laughter, more us."
-    },
-    {
-      image: "/images/memory6.jpg",
-      title: "My Precious Moments",
-      caption: "And I hope we make a million more."
-    }
-  ];
+  {
+    image: "/images/memory1.jpg",
+    title: "That Beautiful Smile",
+    caption: "A smile that makes everything better.",
+    quote: "I wish you could see yourself through my eyes, even just for a moment. You would see someone incredibly beautiful, someone whose smile makes ordinary days feel special. No matter how many pictures I take, I could never capture how much happiness that smile brings into my heart."
+  },
+  {
+    image: "/images/memory2.jpg",
+    title: "Little Moments",
+    caption: "The simplest moments become special with you.",
+    quote: "It's funny how the smallest moments become the memories we treasure the most. The random conversations, silly laughter and little things we do together mean more to me than you could ever imagine. I hope we keep creating these beautiful little memories for a lifetime."
+  },
+  {
+    image: "/images/memory3.jpg",
+    title: "My Favourite Person",
+    caption: "Some memories deserve to last forever.",
+    quote: "Out of all the people in this world, I'm so grateful that I got to know you. You have become such a special part of my life, and your presence makes even an ordinary day feel different. If I could choose my favourite person all over again, my answer would still be you."
+  },
+  {
+    image: "/images/memory4.jpg",
+    title: "Beautiful Memories",
+    caption: "Every picture has a story of its own.",
+    quote: "Every time I look at this picture, I am reminded of how beautiful it is to have someone who makes life feel so meaningful. I wish I could pause every happy moment and live in it a little longer. These photographs may capture a moment, but the feelings behind them will stay with me forever."
+  },
+  {
+    image: "/images/memory7.jpg",
+    title: "Endless Happiness",
+    caption: "More smiles, more laughter, more us.",
+    quote: "I hope life gives you a million reasons to smile, because you deserve every bit of happiness in this world. You have a beautiful way of making everything around you feel brighter. And honestly, seeing you happy is one of the simplest things that makes my heart happy too."
+  },
+  {
+    image: "/images/memory6.jpg",
+    title: "My Precious Moments",
+    caption: "And I hope we make a million more.",
+    quote: "I don't want these pictures to be the end of our memories. I want them to be just the beginning of countless beautiful moments waiting for us. More laughter, more adventures, more photographs and more reasons to look back and smile. If there's one thing I wish for, it's a lifetime of beautiful memories with you."
+  }
+];
 
   return (
     <section className="memories-section" id="memories">
@@ -499,16 +505,31 @@ function MemoriesGallery() {
                 ×
               </button>
 
-              <motion.img
-                src={selectedPhoto.image}
-                alt={selectedPhoto.title}
-                initial={{ scale: 1.08 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.7 }}
-              />
+              <div className="memory-photo-story">
+  <motion.img
+    src={selectedPhoto.image}
+    alt={selectedPhoto.title}
+    initial={{ scale: 1.08 }}
+    animate={{ scale: 1 }}
+    transition={{ duration: 1 }}
+  />
 
-              <h3>{selectedPhoto.title}</h3>
-              <p>{selectedPhoto.caption}</p>
+  <div className="memory-photo-overlay">
+    <span className="memory-note-label">
+      ✦ A LITTLE NOTE FROM MY HEART ✦
+    </span>
+
+    <h3>{selectedPhoto.title}</h3>
+
+    <p className="memory-photo-caption">
+      {selectedPhoto.caption}
+    </p>
+
+    <p className="memory-photo-paragraph">
+      {selectedPhoto.quote}
+    </p>
+  </div>
+</div>
             </motion.div>
           </motion.div>
         )}
@@ -517,20 +538,86 @@ function MemoriesGallery() {
   );
 }
 
-function VideosAndMusic() {
+
+function VideosAndMusic({ onPlayingChange }) {
   const [currentSong, setCurrentSong] = useState(0);
+  const videoRefs = useRef([]);
+  const songAudioRef = useRef(null);
+  const autoPlayNextSongRef = useRef(false);
 
   const videos = [
     { title: "A Beautiful Memory", file: "/videos/special1.mp4" },
     { title: "Moments Worth Keeping", file: "/videos/special2.mp4" },
-    { title: "A Little Piece of Happiness", file: "/videos/special3.mp4" }
+    { title: "A Little Piece of Happiness", file: "/videos/special3.mp4" },
   ];
 
   const songs = [
     { title: "Our First Favourite", file: "/music/song1.mp3" },
     { title: "A Song For You", file: "/music/song2.mp3" },
-    { title: "Forever Special", file: "/music/song3.mp3" }
   ];
+
+  useEffect(() => {
+    return () => onPlayingChange?.(false);
+  }, [onPlayingChange]);
+
+  useEffect(() => {
+    if (!autoPlayNextSongRef.current || !songAudioRef.current) return;
+    autoPlayNextSongRef.current = false;
+    songAudioRef.current.load();
+    songAudioRef.current.play().catch(() => {});
+  }, [currentSong]);
+
+  const syncPlayingState = () => {
+    const anyVideoPlaying = videoRefs.current.some(
+      (videoEl) => videoEl && !videoEl.paused && !videoEl.ended
+    );
+    const songPlaying =
+      Boolean(songAudioRef.current) &&
+      !songAudioRef.current.paused &&
+      !songAudioRef.current.ended;
+    onPlayingChange?.(anyVideoPlaying || songPlaying);
+  };
+
+  const handleVideoPlay = (activeIndex) => {
+    videoRefs.current.forEach((videoEl, idx) => {
+      if (videoEl && idx !== activeIndex && !videoEl.paused) {
+        videoEl.pause();
+      }
+    });
+    if (songAudioRef.current && !songAudioRef.current.paused) {
+      songAudioRef.current.pause();
+    }
+    onPlayingChange?.(true);
+  };
+
+  const handleSongPlay = () => {
+    videoRefs.current.forEach((videoEl) => {
+      if (videoEl && !videoEl.paused) {
+        videoEl.pause();
+      }
+    });
+    onPlayingChange?.(true);
+  };
+
+  const handleSelectSong = (index) => {
+    videoRefs.current.forEach((videoEl) => {
+      if (videoEl && !videoEl.paused) {
+        videoEl.pause();
+      }
+    });
+
+    if (index === currentSong && songAudioRef.current) {
+      if (songAudioRef.current.paused) {
+        songAudioRef.current.play().catch(() => {});
+      } else {
+        songAudioRef.current.pause();
+      }
+      return;
+    }
+
+    autoPlayNextSongRef.current = true;
+    setCurrentSong(index);
+  };
 
   return (
     <section className="media-section" id="music">
@@ -550,14 +637,20 @@ function VideosAndMusic() {
             key={video.file}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ delay: index * 0.15 }}
           >
             <video
+              ref={(el) => {
+                videoRefs.current[index] = el;
+              }}
               src={video.file}
               controls
               preload="metadata"
               playsInline
+              onPlay={() => handleVideoPlay(index)}
+              onPause={syncPlayingState}
+              onEnded={syncPlayingState}
             />
             <h3>{video.title}</h3>
           </motion.div>
@@ -594,10 +687,11 @@ function VideosAndMusic() {
           {songs.map((song, index) => (
             <button
               key={song.file}
+              type="button"
               className={`song-item ${
                 currentSong === index ? "active-song" : ""
               }`}
-              onClick={() => setCurrentSong(index)}
+              onClick={() => handleSelectSong(index)}
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span>{song.title}</span>
@@ -609,11 +703,14 @@ function VideosAndMusic() {
         <div className="audio-player">
           <p>NOW PLAYING: {songs[currentSong].title}</p>
           <audio
-            key={songs[currentSong].file}
+            ref={songAudioRef}
+            src={songs[currentSong].file}
             controls
             preload="metadata"
+            onPlay={handleSongPlay}
+            onPause={syncPlayingState}
+            onEnded={syncPlayingState}
           >
-            <source src={songs[currentSong].file} type="audio/mpeg" />
             Your browser does not support audio playback.
           </audio>
         </div>
@@ -963,19 +1060,11 @@ function Navigation() {
 }
 
 function GlobalBackground() {
-  const photos = [
-    "/images/bg1 (2).jpg",
-    "/images/bg2.jpg",
-    "/images/bg3.jpg",
-    "/images/bg4.jpg",
-    "/images/bg5.jpg",
-  ];
-
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % photos.length);
+      setIndex((prev) => (prev + 1) % BACKGROUND_PHOTOS.length);
     }, 5000);
 
     return () => clearInterval(timer);
@@ -985,10 +1074,10 @@ function GlobalBackground() {
     <div className="global-background">
       <AnimatePresence mode="sync">
         <motion.div
-          key={photos[index]}
+          key={BACKGROUND_PHOTOS[index]}
           className="global-background-image"
           style={{
-            backgroundImage: `url(${photos[index]})`,
+            backgroundImage: `url("${BACKGROUND_PHOTOS[index]}")`,
           }}
           initial={{ opacity: 0, scale: 1.12 }}
           animate={{ opacity: 1, scale: 1.03 }}
@@ -1006,6 +1095,7 @@ function App() {
   const [opened, setOpened] = useState(false);
   const [backgroundEnabled, setBackgroundEnabled] = useState(true);
   const [favoriteMusicVisible, setFavoriteMusicVisible] = useState(false);
+  const [mediaPlaying, setMediaPlaying] = useState(false);
 
   const backgroundAudioRef = useRef(null);
 
@@ -1028,17 +1118,17 @@ function App() {
     return () => observer.disconnect();
   }, [opened]);
 
-  // Pause background music in the favourite music section
+  // Pause background music in the favourite music section or while a video/song plays
   useEffect(() => {
     const audio = backgroundAudioRef.current;
     if (!audio) return;
 
-    if (opened && backgroundEnabled && !favoriteMusicVisible) {
+    if (opened && backgroundEnabled && !favoriteMusicVisible && !mediaPlaying) {
       audio.play().catch(() => {});
     } else {
       audio.pause();
     }
-  }, [opened, backgroundEnabled, favoriteMusicVisible]);
+  }, [opened, backgroundEnabled, favoriteMusicVisible, mediaPlaying]);
 
   const handleOpen = () => {
     setOpened(true);
@@ -1059,7 +1149,7 @@ function App() {
     } else {
       setBackgroundEnabled(true);
 
-      if (!favoriteMusicVisible) {
+      if (!favoriteMusicVisible && !mediaPlaying) {
         audio?.play().catch(() => {});
       }
     }
@@ -1067,7 +1157,7 @@ function App() {
 
   return (
     <main className="birthday-site">
-      <GlobalBackground />
+      {opened && <GlobalBackground />}
       <audio
         ref={backgroundAudioRef}
         src="/music/background.mp3"
@@ -1088,12 +1178,11 @@ function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
           >
-              <GlobalBackground />
             <Navigation />
             <BirthdayHero />
             <PandaWorld />
             <MemoriesGallery />
-            <VideosAndMusic />
+            <VideosAndMusic onPlayingChange={setMediaPlaying} />
             <LoveLetter />
             <BirthdayQuotes />
             <BirthdayFinale />
@@ -1117,7 +1206,7 @@ function App() {
         >
           <span
             className={
-              backgroundEnabled && !favoriteMusicVisible
+              backgroundEnabled && !favoriteMusicVisible && !mediaPlaying
                 ? "music-note-playing"
                 : ""
             }
@@ -1128,7 +1217,7 @@ function App() {
           <small>
             {!backgroundEnabled
               ? "MUSIC OFF"
-              : favoriteMusicVisible
+              : favoriteMusicVisible || mediaPlaying
               ? "PAUSED HERE"
               : "MUSIC ON"}
           </small>

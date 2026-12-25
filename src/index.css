@@ -1004,12 +1004,17 @@ body {
    VIDEOS AND MUSIC
 ========================== */
 
+
 .media-section {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   min-height: 100vh;
   padding: 110px 7%;
-  background:
-    radial-gradient(ellipse at 50% 20%, #302319, #100b08 65%, #050505);
+  background: rgba(30, 4, 13, 0.82);
+  backdrop-filter: blur(5px);
 }
+
 
 .media-heading {
   text-align: center;
@@ -1053,19 +1058,28 @@ body {
 }
 
 .video-card {
+  position: relative;
+  z-index: 2;
   min-width: 0;
-  padding: 10px;
-  border: 1px solid rgba(214, 173, 96, 0.3);
-  background: rgba(255, 255, 255, 0.025);
+  padding: 12px;
+  border: 1px solid rgba(214, 173, 96, 0.45);
+  border-radius: 12px;
+  background: rgba(12, 5, 9, 0.88);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
 
 .video-card video {
+  position: relative;
+  z-index: 3;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: #080706;
+  object-fit: contain;
+  background: #080506;
+  border-radius: 7px;
 }
+
 
 .video-card h3 {
   font-family: 'Cormorant Garamond', serif;
@@ -2597,4 +2611,30 @@ html {
 
 body {
   background: #240710;
+}
+
+.music-player {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  padding: 40px 30px;
+  border: 1px solid rgba(214, 173, 96, 0.35);
+  border-radius: 18px;
+  background: rgba(12, 5, 9, 0.90);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.song-item {
+  position: relative;
+  z-index: 3;
+  background: rgba(65, 15, 30, 0.65);
+  border-radius: 8px;
+}
+
+.audio-player audio {
+  display: block;
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 48px;
 }

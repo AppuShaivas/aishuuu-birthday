@@ -1067,6 +1067,7 @@ function App() {
 
   return (
     <main className="birthday-site">
+      <GlobalBackground />
       <audio
         ref={backgroundAudioRef}
         src="/music/background.mp3"
